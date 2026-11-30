@@ -109,6 +109,24 @@ class DataTable extends BaseComponent
      * list is genuinely empty (offer the create action), or the current search
      * filtered everything out (offer to clear it — offering "Add" there is wrong).
      */
+    /**
+     * The pager row only when it can do something: more rows than the smallest page size holds.
+     * Four members under "Showing 1 to 4 of 4", a size picker and one page button was noise.
+     */
+    public function showsPager(): bool
+    {
+        if ($this->filter === null || $this->filter->paging === null) {
+            return true;
+        }
+        $smallest = $this->filter->paging->size;
+        foreach ($this->pageSizes as $size) {
+            if ($size < $smallest) {
+                $smallest = $size;
+            }
+        }
+        return $this->filter->paging->total > $smallest;
+    }
+
     /** Whether this row gets the edit and delete buttons (see $rowActions). */
     public function hasActions($item): bool
     {
