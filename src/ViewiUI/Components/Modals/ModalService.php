@@ -14,9 +14,18 @@ class ModalService
     public array $dialogs = [];
     private int $idGenerator = 0;
 
-    public function confirm(string $title, ?callable $onConfirm = null, ?callable $onCancel = null)
-    {
-        $message = new ModalModel($title, $onConfirm, $onCancel);
+    /**
+     * Ask before an action. $confirmText names the action on its button ("Delete link", "Revoke
+     * key"), so nobody confirms by habit; $confirmClass is btn-danger unless the action is harmless.
+     */
+    public function confirm(
+        string $title,
+        ?callable $onConfirm = null,
+        ?callable $onCancel = null,
+        string $confirmText = 'Confirm',
+        string $confirmClass = 'btn-danger'
+    ) {
+        $message = new ModalModel($title, $onConfirm, $onCancel, $confirmText, $confirmClass);
         $message->id = 'toast' . (++$this->idGenerator);
         $this->dialogs = [...$this->dialogs, $message];
     }
