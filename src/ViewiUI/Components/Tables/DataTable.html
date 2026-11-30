@@ -82,11 +82,11 @@
                     </template>
                     <td if="{$remove || $edit}" class="table-stacked-actions">
                         <div class="d-flex d-flex justify-content-center">
-                            <button if="{$edit && (!$changeMode || $item !== $editItem)}" class="btn btn-sm btn-rounded btn-rounded-primary" type="button"
+                            <button if="{$edit && hasActions($item) && (!$changeMode || $item !== $editItem)}" class="btn btn-sm btn-rounded btn-rounded-primary" type="button"
                                 (click)="onEdit($item)">
                                 <Icon name="bi-pen" />
                             </button>
-                            <button if="{$remove && (!$changeMode || $item !== $editItem)}" class="btn btn-sm btn-rounded btn-rounded-primary ms-2"
+                            <button if="{$remove && hasActions($item) && (!$changeMode || $item !== $editItem)}" class="btn btn-sm btn-rounded btn-rounded-primary ms-2"
                                 type="button" (click)="onDelete($item)">
                                 <Icon name="bi-trash" />
                             </button>

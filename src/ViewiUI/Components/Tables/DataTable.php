@@ -85,6 +85,11 @@ class DataTable extends BaseComponent
     /** The property that identifies a row for selection. */
     public string $selectKey = 'Id';
     /**
+     * Optional fn($item): bool. A row it returns false for shows no edit or delete button, for
+     * rows the page lists but nobody may change (a workspace's owner). Null shows them on every row.
+     */
+    public $rowActions = null;
+    /**
      * Keys of the selected rows. Always replaced, never mutated in place: an array written into is
      * not reactive, so the checkboxes would not follow.
      */
@@ -104,6 +109,12 @@ class DataTable extends BaseComponent
      * list is genuinely empty (offer the create action), or the current search
      * filtered everything out (offer to clear it — offering "Add" there is wrong).
      */
+    /** Whether this row gets the edit and delete buttons (see $rowActions). */
+    public function hasActions($item): bool
+    {
+        return $this->rowActions === null || ($this->rowActions)($item);
+    }
+
     public function isFiltered(): bool
     {
         return $this->filter !== null && $this->filter->searchText !== '';
